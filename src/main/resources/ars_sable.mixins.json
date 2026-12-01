@@ -35,7 +35,6 @@
   ],
   "client": [
     "camera.CameraControllerMixin",
-    "camera.ClientHandlerMixin",
     "render.ArcanePedestalRendererMixin",
     "render.MobJarRendererMixin",
     "render.PlanariumRendererMixin"

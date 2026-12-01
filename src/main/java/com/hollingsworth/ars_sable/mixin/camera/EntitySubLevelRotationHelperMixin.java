@@ -1,6 +1,6 @@
 package com.hollingsworth.ars_sable.mixin.camera;
 
-import com.hollingsworth.ars_sable.common.sable.SublevelCamera;
+import com.hollingsworth.ars_sable.common.helper.ScryerHelpers;
 import com.hollingsworth.arsnouveau.common.entity.ScryerCamera;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.companion.math.Pose3dc;
@@ -20,11 +20,11 @@ public class EntitySubLevelRotationHelperMixin {
 
     @Inject(method = "getSubLevelInheritedOrientation", at = @At("HEAD"), cancellable = true, remap = false)
     private static void ars_sable$scryerCameraOrientation(Entity cameraEntity, Function<SubLevel, Pose3dc> poseProvider, EntitySubLevelRotationHelper.Type type, CallbackInfoReturnable<Quaterniond> cir) {
-        if (!(cameraEntity instanceof ScryerCamera)) {
+        if (!(cameraEntity instanceof ScryerCamera camera)) {
             return;
         }
         SubLevel subLevel = Sable.HELPER.getTrackingSubLevel(cameraEntity);
-        if (subLevel != null && ((SublevelCamera) cameraEntity).ars_sable$isSublevelCamera()) {
+        if (subLevel != null && ScryerHelpers.isSublevelCamera(camera)) {
             cir.setReturnValue(new Quaterniond(poseProvider.apply(subLevel).orientation()));
         }
     }

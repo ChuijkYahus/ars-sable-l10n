@@ -1,6 +1,7 @@
 package com.hollingsworth.ars_sable.mixin.camera;
 
-import com.hollingsworth.ars_sable.common.sable.SublevelCamera;
+import com.hollingsworth.ars_sable.common.helper.ScryerHelpers;
+import com.hollingsworth.arsnouveau.common.entity.ScryerCamera;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -20,7 +21,7 @@ public class SubLevelTrackingSystemMixin {
     private double ars_sable$trackFromScryerCamera(Vector3dc sublevelPosition, double x, double y, double z, Operation<Double> original, @Local(argsOnly = true) Player player) {
         if (player instanceof ServerPlayer serverPlayer) {
             Entity camera = serverPlayer.getCamera();
-            if (camera instanceof SublevelCamera sublevelCamera && sublevelCamera.ars_sable$isSublevelCamera()) {
+            if (camera instanceof ScryerCamera scryerCamera && ScryerHelpers.isSublevelCamera(scryerCamera)) {
                 return original.call(sublevelPosition, camera.getX(), camera.getY(), camera.getZ());
             }
         }
